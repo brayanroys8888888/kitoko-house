@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kitoko House Academy — Institut & Académie de Beauté, Douala</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23100d0e'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='56' font-style='italic' fill='%23e8b3ae' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#100d0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Archivo:wght@200;300;400;500;600&display=swap" rel="stylesheet">
@@ -29,7 +31,7 @@ h1,h2,h3{font-family:'Italiana',serif;font-weight:400;letter-spacing:.01em}
 .ph img{transition:transform 1.5s cubic-bezier(.2,.8,.2,1),opacity .7s}
 .ph img.err{opacity:0}
 
-nav{position:fixed;inset:0 0 auto;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:26px 42px;transition:.45s}
+nav{position:fixed;inset:0 0 auto;z-index:300;display:flex;justify-content:space-between;align-items:center;padding:26px 42px;transition:.45s}
 nav.solid{padding:14px 42px;background:rgba(16,13,14,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .logo{font-family:'Italiana',serif;font-size:23px;letter-spacing:.16em}
 .logo b{font-weight:400;color:var(--blush)}
@@ -38,9 +40,17 @@ nav.solid{padding:14px 42px;background:rgba(16,13,14,.94);backdrop-filter:blur(1
 .nlinks a:hover{color:var(--blush)}
 .nbtn{background:var(--blush);color:var(--coal);padding:12px 26px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:.35s}
 .nbtn:hover{background:var(--gold)}
-.burger{display:none;width:24px;height:13px;position:relative}
-.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--blush)}
+.burger{display:none;width:24px;height:13px;position:relative;z-index:260;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--blush);transition:transform .35s ease,top .35s ease}
 .burger i:first-child{top:0}.burger i:last-child{top:12px}
+.burger.open i:first-child{top:6px;transform:rotate(45deg)}
+.burger.open i:last-child{top:6px;transform:rotate(-45deg)}
+
+.mobile-menu{position:fixed;inset:0;z-index:250;background:var(--coal);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
+.mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .4s ease,transform .4s ease,visibility 0s linear 0s}
+.mobile-menu a{font-family:'Italiana',serif;font-size:26px;color:var(--paper);letter-spacing:.02em}
+.mobile-menu a.mm-cta{margin-top:10px;background:var(--blush);color:var(--coal);padding:15px 36px;font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+body.menu-open{overflow:hidden}
 
 /* HERO collage */
 .hero{position:relative;min-height:100vh;padding:170px 0 90px;display:flex;align-items:center;overflow:hidden}
@@ -183,6 +193,14 @@ footer{padding:80px 0 36px;border-top:1px solid var(--line)}
   <a class="nbtn" href="https://wa.me/237650361985" target="_blank">Prendre RDV</a>
   <div class="burger"><i></i><i></i></div>
 </nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#savoir">L'Institut</a>
+  <a href="#resultats">Résultats</a>
+  <a href="#academie">Académie</a>
+  <a href="#prestations">Prestations</a>
+  <a class="mm-cta" href="https://wa.me/237650361985" target="_blank">Prendre RDV</a>
+</div>
 
 <header class="hero"><div class="wrap hero-in">
   <div>
@@ -347,6 +365,15 @@ addEventListener('mousemove',e=>drag&&set(e.clientX));
 sl.addEventListener('touchstart',e=>{start();set(e.touches[0].clientX)},{passive:true});
 addEventListener('touchend',stop);
 sl.addEventListener('touchmove',e=>{if(drag)set(e.touches[0].clientX)},{passive:true});
+const burger=document.querySelector('.burger'),mmenu=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{
+  const open=burger.classList.toggle('open');
+  mmenu.classList.toggle('open',open);
+  document.body.classList.toggle('menu-open',open);
+});
+mmenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  burger.classList.remove('open');mmenu.classList.remove('open');document.body.classList.remove('menu-open');
+}));
 </script>
 </body>
 </html>
